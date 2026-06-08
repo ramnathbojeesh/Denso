@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DENSO × Meltwater — Enrichment in Action</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 40px 32px;
+  background: #f4f6f9;
+  color: #20242c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Section header ── */
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a95a8;
+  margin: 0 0 6px;
+}
+.section-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #1a2130;
+  margin: 0 0 6px;
+}
+.section-sub {
+  color: #5c6778;
+  font-size: 0.88rem;
+  margin: 0 0 32px;
+}
+
+/* ── Post card ── */
+.post-card {
+  background: #fff;
+  border: 1px solid #dde3ed;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.post-header {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-bottom: 1px solid #eaeef4;
+}
+
+.post-meta {
+  flex: 1;
+  padding: 16px 20px;
+}
+
+.post-platform-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.pb-x       { background: #101214; color: #fff; }
+.pb-wechat  { background: #e7f7e9; color: #1a6636; }
+.pb-red     { background: #ffe8ec; color: #a3102a; }
+.pb-reddit  { background: #ffede6; color: #c84213; }
+
+.country-flag { font-size: 1rem; line-height: 1; }
+
+.post-date { font-size: 0.76rem; color: #8a95a8; margin-left: auto; }
+
+.post-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1a2130;
+  margin-bottom: 5px;
+}
+
+.post-content {
+  color: #3c4656;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.post-content a {
+  color: #1b63b7;
+  text-decoration: none;
+}
+.post-content a:hover { text-decoration: underline; }
+
+/* signal badge strip */
+.signal-strip {
+  background: #f8fafd;
+  border-left: 1px solid #dde3ed;
+  padding: 14px 18px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.routing-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.rb-issue   { background: #edf4ff; color: #174b86; }
+.rb-ambig   { background: #fff3df; color: #8a5200; }
+
+.signal-score {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.ss-full    { background: #e8f4ec; color: #1c6849; }
+.ss-strong  { background: #edf4ff; color: #174b86; }
+.ss-partial { background: #fff3df; color: #8a5200; }
+
+.risk-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #fef3f2;
+  color: #922d2d;
+}
+.risk-quality {
+  background: #fff3df;
+  color: #8a5200;
+}
+
+.sentiment {
+  font-size: 1rem;
+}
+
+/* ── Enrichment body ── */
+.post-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.enrichment-col {
+  padding: 20px 24px;
+  border-right: 1px solid #eaeef4;
+}
+.enrichment-col:last-child {
+  border-right: none;
+}
+
+.col-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #8a95a8;
+  margin-bottom: 14px;
+}
+
+.field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.field-label {
+  font-size: 0.76rem;
+  color: #8a95a8;
+  min-width: 130px;
+  padding-top: 1px;
+  flex-shrink: 0;
+}
+.field-value {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #20242c;
+}
+.field-value.component {
+  display: inline-block;
+  background: #edf4ff;
+  color: #174b86;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+}
+.field-value.vehicle-cat {
+  display: inline-block;
+  background: #e9f3ef;
+  color: #1c6849;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+}
+.field-value.muted {
+  color: #8a95a8;
+  font-weight: 400;
+  font-style: italic;
+}
+.field-path {
+  font-size: 0.82rem;
+  color: #20242c;
+  font-weight: 600;
+}
+.field-path .sep { color: #8a95a8; font-weight: 400; margin: 0 4px; }
+
+/* ── JSON block ── */
+.json-wrapper {
+  background: #f8fafd;
+  border-top: 1px solid #eaeef4;
+}
+.json-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5c6778;
+  user-select: none;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.json-toggle:hover { background: #f1f4f9; }
+.json-toggle .arrow { transition: transform 0.2s; }
+.json-toggle.open .arrow { transform: rotate(90deg); }
+
+.json-content {
+  display: none;
+  padding: 0 20px 16px;
+  overflow-x: auto;
+}
+.json-content.visible { display: block; }
+
+.json-content pre {
+  margin: 0;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #3c4656;
+  white-space: pre;
+  background: #fff;
+  border: 1px solid #dde3ed;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.jk  { color: #174b86; }
+.js  { color: #207442; }
+.jn  { color: #a04020; }
+.jb  { color: #8a5200; }
+.jc  { color: #8a95a8; font-style: italic; }
+
+/* ── Evidence box ── */
+.evidence-box {
+  border-top: 1px solid #eaeef4;
+  padding: 12px 20px;
+  background: #fcfdfe;
+  font-size: 0.82rem;
+  color: #3c4656;
+  line-height: 1.45;
+}
+.evidence-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #8a95a8;
+  margin-bottom: 4px;
+}
+
+/* ── Confidence bar ── */
+.confidence-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.conf-bar-bg {
+  flex: 1;
+  height: 5px;
+  background: #e5eaf2;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.conf-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: #1b63b7;
+}
+.conf-value {
+  font-size: 0.76rem;
+  color: #5c6778;
+  font-weight: 600;
+  min-width: 28px;
+}
+
+/* responsive */
+@media (max-width: 680px) {
+  .post-body { grid-template-columns: 1fr; }
+  .enrichment-col { border-right: none; border-bottom: 1px solid #eaeef4; }
+  .post-header { flex-wrap: wrap; }
+  .signal-strip { border-left: none; border-top: 1px solid #eaeef4; width: 100%; flex-direction: row; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<p class="section-label">07 · Enrichment in Action</p>
+<h2 class="section-title">See what the pipeline delivers</h2>
+<p class="section-sub">A sample of issue-flagged posts from the 3,000-post PoC run — showing the enrichment output exactly as it would arrive via the Export API. JSON output as delivered via the Export API.</p>
+
+<!-- ═══════════════════ CARD 1 — Lynk & Co Z20 ═══════════════════ -->
+<div class="post-card">
+  <div class="post-header">
+    <div class="post-meta">
+      <div class="post-platform-row">
+        <span class="platform-badge pb-wechat">WeChat</span>
+        <span class="country-flag" title="CN">🇨🇳</span>
+        <span class="post-date">2026-05-27 · ikSPgxzkhIIE2ahMI0rGH0raptA</span>
+      </div>
+      <div class="post-title">高速夜行，语音误关车灯撞车，新能源车没燃油车可靠吗？</div>
+      <div class="post-content">Night highway driving — all vehicle lights suddenly went out. Driver said "turn on lights." The onboard system responded: "I can't do that yet." Then came the collision. Not a joke — a real Lynk &amp; Co Z20 owner's highway nightmare. Driver was fortunately unharmed, but the voice command exchange has become a widely-shared warning about NEV system reliability. <a href="http://mp.weixin.qq.com/s?__biz=Mzg4MDIxNzgyNQ==&idx=1&mid=2247490151&sn=0cc7bbfe49aae2be6289b0a5766139f3" target="_blank" rel="noreferrer">source ↗</a></div>
+    </div>
+    <div class="signal-strip">
+      <span class="routing-badge rb-issue">issue_relevant</span>
+      <span class="signal-score ss-full">4/4 full_signal</span>
+      <span class="risk-badge">safety</span>
+      <span class="sentiment" title="negative">👎 negative</span>
+      <div style="font-size:0.72rem;color:#8a95a8;">consumer_complaint</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <div class="enrichment-col">
+      <div class="col-label">Vehicle</div>
+      <div class="field-row">
+        <span class="field-label">Category</span>
+        <span class="field-value vehicle-cat">Passenger Car</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Make / Model</span>
+        <span class="field-value">Lynk &amp; Co → Z20</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Specific detail</span>
+        <span class="field-value muted">NEV / new energy vehicle</span>
+      </div>
+    </div>
+    <div class="enrichment-col">
+      <div class="col-label">Issue — EaaS Enrichments · Claude Sonnet</div>
+      <div class="field-row">
+        <span class="field-label">Component</span>
+        <span class="field-value component">Electrical</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Issue path</span>
+        <span class="field-path">Warning Light / Warning System <span class="sep">→</span> Voice system fails to activate safety function</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Confidence</span>
+        <div class="confidence-row">
+          <div class="conf-bar-bg"><div class="conf-bar-fill" style="width:78%"></div></div>
+          <span class="conf-value">0.78</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidence-box">
+    <div class="evidence-label">Evidence summary</div>
+    Night highway driving — all lights suddenly extinguished; voice command failed to restore them; collision followed. Lynk Z20 explicitly mentioned. Safety-critical electrical/voice system failure on a moving vehicle at highway speed.
+  </div>
+
+  <div class="json-wrapper">
+    <button class="json-toggle" onclick="toggle(this)">
+      <span class="arrow">▶</span> Export API output (Claude Sonnet)
+    </button>
+    <div class="json-content">
+<pre>{
+  <span class="jk">"doc_id"</span>: <span class="js">"ikSPgxzkhIIE2ahMI0rGH0raptA"</span>,
+  <span class="jk">"platform"</span>: <span class="js">"WeChat"</span>,
+  <span class="jk">"publish_date"</span>: <span class="js">"2026-05-27"</span>,
+  <span class="jk">"geolocation"</span>: <span class="js">"CN"</span>,
+  <span class="jk">"language"</span>: <span class="js">"zh-Hans"</span>,
+  <span class="jk">"enrichments"</span>: {
+    <span class="jk">"routing"</span>: <span class="js">"issue_relevant"</span>,
+    <span class="jk">"sentiment"</span>: <span class="js">"negative"</span>,
+    <span class="jk">"issue_type"</span>: <span class="js">"consumer_complaint"</span>,
+    <span class="jk">"vehicle_category"</span>: <span class="js">"passenger_car"</span>,
+    <span class="jk">"make"</span>: <span class="js">"Lynk &amp; Co"</span>,
+    <span class="jk">"model"</span>: <span class="js">"Z20"</span>,
+    <span class="jk">"component"</span>: <span class="js">"Electrical"</span>,
+    <span class="jk">"issue_path"</span>: <span class="js">"Warning Light / Warning System → Voice system fails to activate safety function"</span>,
+    <span class="jk">"signal_label"</span>: <span class="js">"full_signal"</span>,
+    <span class="jk">"signal_score"</span>: <span class="jn">4</span>,
+    <span class="jk">"risk_flag"</span>: <span class="js">"safety"</span>,
+    <span class="jk">"needs_review"</span>: <span class="jb">false</span>,
+    <span class="jk">"confidence"</span>: <span class="jn">0.78</span>
+  },
+  <span class="jk">"pipeline"</span>: {
+    <span class="jk">"model"</span>: <span class="js">"claude-sonnet"</span>,
+    <span class="jk">"processed_at"</span>: <span class="js">"2026-06-02T08:06:03Z"</span>,
+    <span class="jk">"pipeline_version"</span>: <span class="js">"poc-v3"</span>
+  }
+}</pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ CARD 2 — Toyota Tundra ═══════════════════ -->
+<div class="post-card">
+  <div class="post-header">
+    <div class="post-meta">
+      <div class="post-platform-row">
+        <span class="platform-badge pb-x">𝕏</span>
+        <span class="country-flag" title="US">🇺🇸</span>
+        <span class="post-date">2026-05-27 · 2059660806464356777</span>
+      </div>
+      <div class="post-content">2 engines &amp; 1 transmission swap in just 22K miles — but this 2024 Toyota Tundra owner STILL loves his truck!<br><br>How does catastrophic failure equal fierce brand loyalty?<br><br>@DenisFlierl breaks down the technical paradox at @torquenewsauto <a href="https://x.com/i/status/2059660806464356777" target="_blank" rel="noreferrer">source ↗</a><br><br>#ToyotaTundra #Tundra</div>
+    </div>
+    <div class="signal-strip">
+      <span class="routing-badge rb-issue">issue_relevant</span>
+      <span class="signal-score ss-full">4/4 full_signal</span>
+      <span class="risk-badge risk-quality">quality</span>
+      <span class="sentiment" title="positive">👍 positive</span>
+      <div style="font-size:0.72rem;color:#8a95a8;">owner_experience</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <div class="enrichment-col">
+      <div class="col-label">Vehicle</div>
+      <div class="field-row">
+        <span class="field-label">Category</span>
+        <span class="field-value vehicle-cat">Truck</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Make / Model</span>
+        <span class="field-value">Toyota → Tundra</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Specific detail</span>
+        <span class="field-value muted">2024 model year · 22K miles</span>
+      </div>
+    </div>
+    <div class="enrichment-col">
+      <div class="col-label">Issue — EaaS Enrichments · Claude Sonnet</div>
+      <div class="field-row">
+        <span class="field-label">Component</span>
+        <span class="field-value component">Powertrain</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Issue path</span>
+        <span class="field-path">Engine, Transmission <span class="sep">→</span> Other / Unclassified (catastrophic drivetrain failure)</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Confidence</span>
+        <div class="confidence-row">
+          <div class="conf-bar-bg"><div class="conf-bar-fill" style="width:86%"></div></div>
+          <span class="conf-value">0.86</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidence-box">
+    <div class="evidence-label">Evidence summary</div>
+    Owner reports 2 engine swaps and 1 transmission replacement within 22,000 miles on a 2024 Toyota Tundra. Catastrophic repeated drivetrain failure at very low mileage; high-quality signal with explicit component and model identification.
+  </div>
+
+  <div class="json-wrapper">
+    <button class="json-toggle" onclick="toggle(this)">
+      <span class="arrow">▶</span> Export API output (Claude Sonnet)
+    </button>
+    <div class="json-content">
+<pre>{
+  <span class="jk">"doc_id"</span>: <span class="js">"2059660806464356777"</span>,
+  <span class="jk">"url"</span>: <span class="js">"https://x.com/i/status/2059660806464356777"</span>,
+  <span class="jk">"platform"</span>: <span class="js">"X"</span>,
+  <span class="jk">"publish_date"</span>: <span class="js">"2026-05-27"</span>,
+  <span class="jk">"geolocation"</span>: <span class="js">"US"</span>,
+  <span class="jk">"language"</span>: <span class="js">"en"</span>,
+  <span class="jk">"enrichments"</span>: {
+    <span class="jk">"routing"</span>: <span class="js">"issue_relevant"</span>,
+    <span class="jk">"sentiment"</span>: <span class="js">"positive"</span>,
+    <span class="jk">"issue_type"</span>: <span class="js">"owner_experience"</span>,
+    <span class="jk">"vehicle_category"</span>: <span class="js">"truck"</span>,
+    <span class="jk">"make"</span>: <span class="js">"Toyota"</span>,
+    <span class="jk">"model"</span>: <span class="js">"Tundra"</span>,
+    <span class="jk">"model_year"</span>: <span class="jn">2024</span>,
+    <span class="jk">"component"</span>: <span class="js">"Powertrain"</span>,
+    <span class="jk">"issue_path"</span>: <span class="js">"Engine, Transmission → Catastrophic drivetrain failure (2× engine + 1× transmission replacement at 22K miles)"</span>,
+    <span class="jk">"signal_label"</span>: <span class="js">"full_signal"</span>,
+    <span class="jk">"signal_score"</span>: <span class="jn">4</span>,
+    <span class="jk">"risk_flag"</span>: <span class="js">"quality"</span>,
+    <span class="jk">"needs_review"</span>: <span class="jb">false</span>,
+    <span class="jk">"confidence"</span>: <span class="jn">0.86</span>
+  },
+  <span class="jk">"pipeline"</span>: {
+    <span class="jk">"model"</span>: <span class="js">"claude-sonnet"</span>,
+    <span class="jk">"processed_at"</span>: <span class="js">"2026-06-02T08:06:03Z"</span>,
+    <span class="jk">"pipeline_version"</span>: <span class="js">"poc-v3"</span>
+  }
+}</pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ CARD 3 — BMW brakes TW ═══════════════════ -->
+<div class="post-card">
+  <div class="post-header">
+    <div class="post-meta">
+      <div class="post-platform-row">
+        <span class="platform-badge pb-x">𝕏</span>
+        <span class="country-flag" title="TW">🇹🇼</span>
+        <span class="post-date">2026-05-27 · 2059666052775362832</span>
+      </div>
+      <div class="post-content">@SangbYosb 煞車有點異常 慢慢開<br><br><em style="color:#5c6778;font-size:0.82rem;">Parent post: 遇到這種情況該怎麼辦 無言 著急 回不去家啦 嗚嗚嗚 — dashboard warning light visible in image</em> <a href="https://x.com/i/status/2059666052775362832" target="_blank" rel="noreferrer">source ↗</a></div>
+    </div>
+    <div class="signal-strip">
+      <span class="routing-badge rb-issue">issue_relevant</span>
+      <span class="signal-score ss-strong">3/4 strong_signal</span>
+      <span class="risk-badge risk-quality">quality</span>
+      <span class="sentiment" title="negative">👎 negative</span>
+      <div style="font-size:0.72rem;color:#8a95a8;">owner_experience</div>
+      <div style="font-size:0.72rem;color:#922d2d;font-weight:600;">⚑ image review</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <div class="enrichment-col">
+      <div class="col-label">Vehicle</div>
+      <div class="field-row">
+        <span class="field-label">Category</span>
+        <span class="field-value vehicle-cat">Passenger Car</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Make / Model</span>
+        <span class="field-value">BMW → unknown model</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Specific detail</span>
+        <span class="field-value muted">Brake service warning on dashboard (image)</span>
+      </div>
+    </div>
+    <div class="enrichment-col">
+      <div class="col-label">Issue — EaaS Enrichments · Claude Sonnet</div>
+      <div class="field-row">
+        <span class="field-label">Component</span>
+        <span class="field-value component">Chassis</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Issue path</span>
+        <span class="field-path">Brakes <span class="sep">→</span> Warning light illuminated</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Confidence</span>
+        <div class="confidence-row">
+          <div class="conf-bar-bg"><div class="conf-bar-fill" style="width:62%"></div></div>
+          <span class="conf-value">0.62</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidence-box">
+    <div class="evidence-label">Evidence summary</div>
+    User reports abnormal brakes; parent post shows dashboard brake-service warning light (image attached). BMW make identified from image context. Flagged for image review — model not extractable from text alone; brake anomaly confirmed.
+  </div>
+
+  <div class="json-wrapper">
+    <button class="json-toggle" onclick="toggle(this)">
+      <span class="arrow">▶</span> Export API output (Claude Sonnet)
+    </button>
+    <div class="json-content">
+<pre>{
+  <span class="jk">"doc_id"</span>: <span class="js">"2059666052775362832"</span>,
+  <span class="jk">"url"</span>: <span class="js">"https://x.com/i/status/2059666052775362832"</span>,
+  <span class="jk">"platform"</span>: <span class="js">"X"</span>,
+  <span class="jk">"publish_date"</span>: <span class="js">"2026-05-27"</span>,
+  <span class="jk">"geolocation"</span>: <span class="js">"TW"</span>,
+  <span class="jk">"language"</span>: <span class="js">"zh-Hant"</span>,
+  <span class="jk">"enrichments"</span>: {
+    <span class="jk">"routing"</span>: <span class="js">"issue_relevant"</span>,
+    <span class="jk">"sentiment"</span>: <span class="js">"negative"</span>,
+    <span class="jk">"issue_type"</span>: <span class="js">"owner_experience"</span>,
+    <span class="jk">"vehicle_category"</span>: <span class="js">"passenger_car"</span>,
+    <span class="jk">"make"</span>: <span class="js">"BMW"</span>,
+    <span class="jk">"model"</span>: <span class="js">"unknown"</span>,
+    <span class="jk">"component"</span>: <span class="js">"Chassis"</span>,
+    <span class="jk">"issue_path"</span>: <span class="js">"Brakes → Warning light illuminated"</span>,
+    <span class="jk">"signal_label"</span>: <span class="js">"strong_signal"</span>,
+    <span class="jk">"signal_score"</span>: <span class="jn">3</span>,
+    <span class="jk">"risk_flag"</span>: <span class="js">"quality"</span>,
+    <span class="jk">"needs_review"</span>: <span class="jb">true</span>,
+    <span class="jk">"needs_review_reason"</span>: <span class="js">"image_review_required — model identification requires image analysis"</span>,
+    <span class="jk">"confidence"</span>: <span class="jn">0.62</span>
+  },
+  <span class="jk">"pipeline"</span>: {
+    <span class="jk">"model"</span>: <span class="js">"claude-sonnet"</span>,
+    <span class="jk">"processed_at"</span>: <span class="js">"2026-06-02T08:06:03Z"</span>,
+    <span class="jk">"pipeline_version"</span>: <span class="js">"poc-v3"</span>
+  }
+}</pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ CARD 4 — Mazda Roadster axle ═══════════════════ -->
+<div class="post-card">
+  <div class="post-header">
+    <div class="post-meta">
+      <div class="post-platform-row">
+        <span class="platform-badge pb-x">𝕏</span>
+        <span class="country-flag" title="JP">🇯🇵</span>
+        <span class="post-date">2026-05-27 · 2059717376984428562</span>
+      </div>
+      <div class="post-content">うちの兄貴が初代ロードスター買って半年足らずでアクスルシャフト折れたのはもう20年も昔の話… しかも家を出る直前に折れたんだっけかな？<br><br><em style="color:#5c6778;font-size:0.82rem;">Brother bought a first-gen Roadster; axle shaft broke within half a year — snapped just before leaving home. Now 20 years ago, shared in context of a thread on old sports car reliability.</em> <a href="https://x.com/i/status/2059717376984428562" target="_blank" rel="noreferrer">source ↗</a></div>
+    </div>
+    <div class="signal-strip">
+      <span class="routing-badge rb-issue">issue_relevant</span>
+      <span class="signal-score ss-full">4/4 full_signal</span>
+      <span class="risk-badge risk-quality">quality</span>
+      <span class="sentiment" title="negative">👎 negative</span>
+      <div style="font-size:0.72rem;color:#8a95a8;">owner_experience</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <div class="enrichment-col">
+      <div class="col-label">Vehicle</div>
+      <div class="field-row">
+        <span class="field-label">Category</span>
+        <span class="field-value vehicle-cat">Passenger Car</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Make / Model</span>
+        <span class="field-value">Mazda → Roadster (1st gen)</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Specific detail</span>
+        <span class="field-value muted">Axle shaft fracture within 6 months</span>
+      </div>
+    </div>
+    <div class="enrichment-col">
+      <div class="col-label">Issue — EaaS Enrichments · Claude Sonnet</div>
+      <div class="field-row">
+        <span class="field-label">Component</span>
+        <span class="field-value component">Chassis</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Issue path</span>
+        <span class="field-path">Suspension / Driveshaft <span class="sep">→</span> Abnormal structural failure (axle shaft fracture)</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Confidence</span>
+        <div class="confidence-row">
+          <div class="conf-bar-bg"><div class="conf-bar-fill" style="width:78%"></div></div>
+          <span class="conf-value">0.78</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidence-box">
+    <div class="evidence-label">Evidence summary</div>
+    First-generation Mazda Roadster axle shaft broke within approximately half a year of purchase — just before departure, immobilising the vehicle. Shared in a thread discussing reliability of older sports cars; explicit part-level failure identified.
+  </div>
+
+  <div class="json-wrapper">
+    <button class="json-toggle" onclick="toggle(this)">
+      <span class="arrow">▶</span> Export API output (Claude Sonnet)
+    </button>
+    <div class="json-content">
+<pre>{
+  <span class="jk">"doc_id"</span>: <span class="js">"2059717376984428562"</span>,
+  <span class="jk">"url"</span>: <span class="js">"https://x.com/i/status/2059717376984428562"</span>,
+  <span class="jk">"platform"</span>: <span class="js">"X"</span>,
+  <span class="jk">"publish_date"</span>: <span class="js">"2026-05-27"</span>,
+  <span class="jk">"geolocation"</span>: <span class="js">"JP"</span>,
+  <span class="jk">"language"</span>: <span class="js">"ja"</span>,
+  <span class="jk">"enrichments"</span>: {
+    <span class="jk">"routing"</span>: <span class="js">"issue_relevant"</span>,
+    <span class="jk">"sentiment"</span>: <span class="js">"negative"</span>,
+    <span class="jk">"issue_type"</span>: <span class="js">"owner_experience"</span>,
+    <span class="jk">"vehicle_category"</span>: <span class="js">"passenger_car"</span>,
+    <span class="jk">"make"</span>: <span class="js">"Mazda"</span>,
+    <span class="jk">"model"</span>: <span class="js">"Roadster"</span>,
+    <span class="jk">"model_detail"</span>: <span class="js">"1st generation (初代)"</span>,
+    <span class="jk">"component"</span>: <span class="js">"Chassis"</span>,
+    <span class="jk">"issue_path"</span>: <span class="js">"Suspension / Driveshaft → Abnormal structural failure (axle shaft fracture within 6 months)"</span>,
+    <span class="jk">"signal_label"</span>: <span class="js">"full_signal"</span>,
+    <span class="jk">"signal_score"</span>: <span class="jn">4</span>,
+    <span class="jk">"risk_flag"</span>: <span class="js">"quality"</span>,
+    <span class="jk">"needs_review"</span>: <span class="jb">false</span>,
+    <span class="jk">"confidence"</span>: <span class="jn">0.78</span>
+  },
+  <span class="jk">"pipeline"</span>: {
+    <span class="jk">"model"</span>: <span class="js">"claude-sonnet"</span>,
+    <span class="jk">"processed_at"</span>: <span class="js">"2026-06-02T08:06:03Z"</span>,
+    <span class="jk">"pipeline_version"</span>: <span class="js">"poc-v3"</span>
+  }
+}</pre>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════ CARD 5 — Leapmotor C10 navigation ═══════════════════ -->
+<div class="post-card">
+  <div class="post-header">
+    <div class="post-meta">
+      <div class="post-platform-row">
+        <span class="platform-badge pb-red">RED</span>
+        <span class="country-flag" title="CN">🇨🇳</span>
+        <span class="post-date">2026-05-27 · Ed7RmqPMOsuNo-bUYDTyhNBUzXs</span>
+      </div>
+      <div class="post-title">零跑C10 导航系统故障</div>
+      <div class="post-content">零跑C10导航系统故障 @零跑汽车 @零跑汽车朱江明 — Screenshot showing navigation system error state, destination input frozen. <a href="https://www.xiaohongshu.com/discovery/item/6a177d0f000000003502dc98" target="_blank" rel="noreferrer">source ↗</a></div>
+    </div>
+    <div class="signal-strip">
+      <span class="routing-badge rb-issue">issue_relevant</span>
+      <span class="signal-score ss-full">4/4 full_signal</span>
+      <span class="risk-badge risk-quality">quality</span>
+      <span class="sentiment" title="negative">👎 negative</span>
+      <div style="font-size:0.72rem;color:#8a95a8;">owner_experience</div>
+    </div>
+  </div>
+
+  <div class="post-body">
+    <div class="enrichment-col">
+      <div class="col-label">Vehicle</div>
+      <div class="field-row">
+        <span class="field-label">Category</span>
+        <span class="field-value vehicle-cat">Passenger Car</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Make / Model</span>
+        <span class="field-value">Leapmotor → C10</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Specific detail</span>
+        <span class="field-value muted">Navigation / infotainment system freeze</span>
+      </div>
+    </div>
+    <div class="enrichment-col">
+      <div class="col-label">Issue — EaaS Enrichments · Claude Sonnet</div>
+      <div class="field-row">
+        <span class="field-label">Component</span>
+        <span class="field-value component">Electrical</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Issue path</span>
+        <span class="field-path">ECU / Control Module <span class="sep">→</span> Navigation system fault / software freeze</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Confidence</span>
+        <div class="confidence-row">
+          <div class="conf-bar-bg"><div class="conf-bar-fill" style="width:78%"></div></div>
+          <span class="conf-value">0.78</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="evidence-box">
+    <div class="evidence-label">Evidence summary</div>
+    Owner posts screenshot of Leapmotor C10 with navigation system in fault state — destination input frozen, system unresponsive. Tags brand account and CEO directly. ECU/software-related failure; post explicitly names vehicle and fault type.
+  </div>
+
+  <div class="json-wrapper">
+    <button class="json-toggle" onclick="toggle(this)">
+      <span class="arrow">▶</span> Export API output (Claude Sonnet)
+    </button>
+    <div class="json-content">
+<pre>{
+  <span class="jk">"doc_id"</span>: <span class="js">"Ed7RmqPMOsuNo-bUYDTyhNBUzXs"</span>,
+  <span class="jk">"url"</span>: <span class="js">"https://www.xiaohongshu.com/discovery/item/6a177d0f000000003502dc98"</span>,
+  <span class="jk">"platform"</span>: <span class="js">"RED (Xiaohongshu)"</span>,
+  <span class="jk">"publish_date"</span>: <span class="js">"2026-05-27"</span>,
+  <span class="jk">"geolocation"</span>: <span class="js">"CN"</span>,
+  <span class="jk">"language"</span>: <span class="js">"zh-Hant"</span>,
+  <span class="jk">"enrichments"</span>: {
+    <span class="jk">"routing"</span>: <span class="js">"issue_relevant"</span>,
+    <span class="jk">"sentiment"</span>: <span class="js">"negative"</span>,
+    <span class="jk">"issue_type"</span>: <span class="js">"owner_experience"</span>,
+    <span class="jk">"vehicle_category"</span>: <span class="js">"passenger_car"</span>,
+    <span class="jk">"make"</span>: <span class="js">"Leapmotor"</span>,
+    <span class="jk">"model"</span>: <span class="js">"C10"</span>,
+    <span class="jk">"component"</span>: <span class="js">"Electrical"</span>,
+    <span class="jk">"issue_path"</span>: <span class="js">"ECU / Control Module → Navigation system fault / software freeze"</span>,
+    <span class="jk">"signal_label"</span>: <span class="js">"full_signal"</span>,
+    <span class="jk">"signal_score"</span>: <span class="jn">4</span>,
+    <span class="jk">"risk_flag"</span>: <span class="js">"quality"</span>,
+    <span class="jk">"needs_review"</span>: <span class="jb">false</span>,
+    <span class="jk">"confidence"</span>: <span class="jn">0.78</span>
+  },
+  <span class="jk">"pipeline"</span>: {
+    <span class="jk">"model"</span>: <span class="js">"claude-sonnet"</span>,
+    <span class="jk">"processed_at"</span>: <span class="js">"2026-06-02T08:06:03Z"</span>,
+    <span class="jk">"pipeline_version"</span>: <span class="js">"poc-v3"</span>
+  }
+}</pre>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggle(btn) {
+  btn.classList.toggle('open');
+  const content = btn.nextElementSibling;
+  content.classList.toggle('visible');
+}
+</script>
+</body>
+</html>
